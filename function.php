@@ -1,5 +1,10 @@
 <?php
 function formatPhoneNumber($phone, $format) {
+    // Example usage
+    // $phone = "+1 (800) 453-2725";
+    // echo formatPhoneNumber($phone, 'pretty') . "\n"; // Outputs: +1 (800) 453-2725
+    // echo formatPhoneNumber($phone, 'abbreviated') . "\n";    // Outputs: +18004532725
+
     // Remove all non-digit characters except the leading +
     $cleaned = preg_replace('/[^0-9+]/', '', $phone);
     
@@ -13,7 +18,7 @@ function formatPhoneNumber($phone, $format) {
     $countryCode = $matches[1];
     $number = $matches[2];
     
-    if ($format === 'human readable') {
+    if ($format === 'pretty') {
         // Format as +1 (XXX) XXX-XXXX
         return sprintf('+%s (%s) %s-%s', 
             $countryCode, 
@@ -28,9 +33,4 @@ function formatPhoneNumber($phone, $format) {
     
     return $phone; // Return original if format is invalid
 }
-
-// Example usage
-$phone = "+1 (800) 453-2725";
-echo formatPhoneNumber($phone, 'human readable') . "\n"; // Outputs: +1 (800) 453-2725
-echo formatPhoneNumber($phone, 'abbreviated') . "\n";    // Outputs: +18004532725
 ?>
